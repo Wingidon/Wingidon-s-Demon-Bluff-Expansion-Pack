@@ -77,6 +77,7 @@ Currently, this mod includes the following roles:
 ### Outcasts
 - Chatterbox - Corrupts an unrevealed character on reveal.
 - Echo - Registers as anyone and anything.
+- Exorcist - Turns an Evil character Good.
 - Fugitive - Disguises. Dies if picked, dealing light damage.
 - Lunatic - Disguises, but only Lies sometimes.
 - Marionette - Lies, Disguises, Registers as a Puppet, and sits next to the Demon.
@@ -90,11 +91,13 @@ Currently, this mod includes the following roles:
 - Acolyte - Minion created by another character's ability. Lies and Disguises as a not-in-play character.
 - Beast - Lies and Disguises as an in-play character. Deals damage & kills a Good character if the Demon is executed before it.
 - Cryptid - Becomes a random unknown Minion.
+- Dipsomaniac - Corrupts itself and bluffs being Truthful & Honest. Lies and Disguises.
 - Fanatic - Minion created by another character's ability. Lies and Disguises.
 - Heretic - Adds two fake Minions and two fake Demons to the Deck. Lies and Disguises.
 - Professional - Registers as Good. Lies and Disguises.
 - Ritualist - Deals damage based on characters revealed. Lies and Disguises.
 - Saboteur - Corrupts the character furthest away from it. Lies and Disguises.
+- Shapeshifter - Lies and Disguises as an Outcast.
 - Snake Charmer - Poisons a random character, killing them after five characters are Revealed. Lies and Disguises.
 - Swarm - There are 3 Swarm. Two of them are Evil, they Lie and Disguise, and the other is Good, Learning that two of four characters are Swarm.
 - Turncoat - Disguises as an in-play character.
