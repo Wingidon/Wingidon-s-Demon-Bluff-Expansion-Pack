@@ -14,7 +14,7 @@ public class w_Exorcist : Role
     Character myTarget;
     public override ActedInfo GetInfo(Character charRef)
     {
-        if (myTarget == null) return new ActedInfo("I have no target");
+        if ((!myTarget) || myTarget == null) return new ActedInfo("I have no target");
         wx_SavedScripts sharedScripts = new();
         int dist = sharedScripts.GetDistanceBetweenCharacters(charRef, myTarget);
         ActedInfo info = ConjureInfo(charRef, dist);
@@ -63,6 +63,8 @@ public class w_Exorcist : Role
         }
         if (trigger == ETriggerPhase.AfterRoundStart)
         {
+            if (charRef.statuses.Contains(ECharacterStatus.BrokenAbility)) return;
+            charRef.statuses.AddStatus(ECharacterStatus.BrokenAbility, charRef);
             wx_SavedScripts sharedScripts = new();
             sharedScripts.DebugMessage($"Exorcist at #{charRef.id} acting.");
             Il2CppSystem.Collections.Generic.List<Character> evilCharacters = Characters.Instance.FilterRealAlignmentCharacters(Gameplay.CurrentCharacters, EAlignment.Evil);
