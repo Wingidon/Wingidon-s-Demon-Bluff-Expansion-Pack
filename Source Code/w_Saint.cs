@@ -70,13 +70,13 @@ public class w_Saint : Role
 
     public void SaintCureStatuses(Character charRef)
     {
-        if (charRef.statuses.Contains(w_Mezepheles.w_MezephelesMadness.w_mezephelesMadness))
+        if (charRef.statuses.Contains(CustomStatuses.w_misled))
         {
-            charRef.statuses.statuses.Remove(w_Mezepheles.w_MezephelesMadness.w_mezephelesMadness);
+            charRef.statuses.statuses.Remove(CustomStatuses.w_misled);
         }
-        if (charRef.statuses.Contains(IrisStatus.w_irisTrick))
+        if (charRef.statuses.Contains(CustomStatuses.w_hypnotised))
         {
-            charRef.statuses.statuses.Remove(IrisStatus.w_irisTrick);
+            charRef.statuses.statuses.Remove(CustomStatuses.w_hypnotised);
         }
         if (charRef.statuses.Contains((ECharacterStatus)880)) // Evil-turned (Skill Cycler's Riddles)
         {

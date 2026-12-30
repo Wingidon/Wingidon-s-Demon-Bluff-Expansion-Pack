@@ -58,13 +58,13 @@ public class w_Switchblade : Role
 
             if (charRef.alignment == EAlignment.Evil)
             {
-                if (!charRef.statuses.Contains(TergiStatus.w_tergiEvil)) charRef.statuses.AddStatus(TergiStatus.w_tergiEvil, charRef);
-                charRef.statuses.statuses.Remove(TergiStatus.w_tergiGood);
+                if (!charRef.statuses.Contains(CustomStatuses.w_tergiEvil)) charRef.statuses.AddStatus(CustomStatuses.w_tergiEvil, charRef);
+                charRef.statuses.statuses.Remove(CustomStatuses.w_tergiGood);
             }
             else
             {
-                if (!charRef.statuses.Contains(TergiStatus.w_tergiGood)) charRef.statuses.AddStatus(TergiStatus.w_tergiGood, charRef);
-                charRef.statuses.statuses.Remove(TergiStatus.w_tergiEvil);
+                if (!charRef.statuses.Contains(CustomStatuses.w_tergiGood)) charRef.statuses.AddStatus(CustomStatuses.w_tergiGood, charRef);
+                charRef.statuses.statuses.Remove(CustomStatuses.w_tergiEvil);
             }
             CheckGameEnd(charRef);
 
@@ -86,7 +86,7 @@ public class w_Switchblade : Role
                 killTarget.RevealReal();
                 killTarget.RevealAllReal();
                 killTarget.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
-                killTarget.statuses.AddStatus(SwitchbladeKill.switchbladeKill, charRef);
+                killTarget.statuses.AddStatus(CustomStatuses.switchbladeKill, charRef);
                 killTarget.KillByDemon(charRef);
                 if (haveActed) charRef.Act(ETriggerPhase.Day);
             }
@@ -178,9 +178,9 @@ public class w_Switchblade : Role
         return null;
     }
 }
+/*
 public static class SwitchbladeKill
 {
-    public static ECharacterStatus switchbladeKill = (ECharacterStatus)1923920382;
     [HarmonyPatch(typeof(Character), nameof(Character.ShowDescription))]
     public static class ChangeKillByDemonText
     {
@@ -195,5 +195,6 @@ public static class SwitchbladeKill
         }
     }
 }
+*/
 
 

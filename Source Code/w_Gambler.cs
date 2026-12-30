@@ -118,7 +118,7 @@ public class w_Gambler : Role
             health.Damage(newList.Count);
             EAlignment targetAlignment = chars[0].alignment;
             chars[0].ChangeAlignment(EAlignment.Good);
-            chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+            chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
             chars[0].KillByDemon(chRef);
             chars[0].ChangeAlignment(targetAlignment);
             // chars[0].statuses.AddStatus(GamblerText.gamblerKill, chRef);
@@ -129,7 +129,7 @@ public class w_Gambler : Role
             health.Heal(newList.Count*2);
             EAlignment targetAlignment = chars[0].alignment;
             chars[0].ChangeAlignment(EAlignment.Good);
-            chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+            chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
             chars[0].KillByDemon(chRef);
             chars[0].ChangeAlignment(targetAlignment);
             // chars[0].statuses.AddStatus(GamblerText.gamblerKill, chRef);
@@ -170,7 +170,7 @@ public class w_Gambler : Role
             health.Damage(newList.Count);
             EAlignment targetAlignment = chars[0].alignment;
             chars[0].ChangeAlignment(EAlignment.Good);
-            chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+            chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
             chars[0].KillByDemon(chRef);
             chars[0].ChangeAlignment(targetAlignment);
             // chars[0].statuses.AddStatus(GamblerText.gamblerKill, chRef);
@@ -181,7 +181,7 @@ public class w_Gambler : Role
             health.Heal(newList.Count*2);
             EAlignment targetAlignment = chars[0].alignment;
             chars[0].ChangeAlignment(EAlignment.Good);
-            chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+            chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
             chars[0].KillByDemon(chRef);
             chars[0].ChangeAlignment(targetAlignment);
             // chars[0].statuses.AddStatus(GamblerText.gamblerKill, chRef);

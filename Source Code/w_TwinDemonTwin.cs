@@ -36,7 +36,7 @@ public class w_TwinDemonTwin : Demon
                     goodVillagers.Add(character);
                     if (character.statuses.Contains(ECharacterStatus.Corrupted) && !sharedScripts.CheckIfAlwaysGood(character))
                     {
-                        character.statuses.AddStatus(w_Mezepheles.w_MezephelesMadness.w_mezephelesMadness, charRef);
+                        character.statuses.AddStatus(CustomStatuses.w_misled, charRef);
                         character.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                         character.ChangeAlignment(EAlignment.Evil);
                         someoneCorrupted = true;
@@ -48,7 +48,7 @@ public class w_TwinDemonTwin : Demon
                 Character backupTarget = goodVillagers[UnityEngine.Random.RandomRangeInt(0, goodVillagers.Count)];
                 backupTarget.statuses.AddStatus(ECharacterStatus.Corrupted, charRef);
                 backupTarget.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
-                backupTarget.statuses.AddStatus(w_Mezepheles.w_MezephelesMadness.w_mezephelesMadness, charRef);
+                backupTarget.statuses.AddStatus(CustomStatuses.w_misled, charRef);
                 backupTarget.ChangeAlignment(EAlignment.Evil);
             }
         }

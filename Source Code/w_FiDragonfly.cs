@@ -89,7 +89,7 @@ public class w_FiDragonfly : Role
         {
             chars[0].statuses.AddStatus(ECharacterStatus.HealthyBluff, chRef);
         }
-        chars[0].statuses.AddStatus(w_FiDragonflyPrank.w_fiDragonflyTricked, chRef);
+        chars[0].statuses.AddStatus(CustomStatuses.w_fiDragonflyTricked, chRef);
         chars[0].GiveBluff(targetNewBluff);
         chars[0].RevealBluff();
         chars[0].RefreshCharacter();
@@ -135,7 +135,7 @@ public class w_FiDragonfly : Role
         }
 
         chars[0].statuses.AddStatus(ECharacterStatus.Corrupted, chRef);
-        chars[0].statuses.AddStatus(w_FiDragonflyPrank.w_fiDragonflyTricked, chRef);
+        chars[0].statuses.AddStatus(CustomStatuses.w_fiDragonflyTricked, chRef);
         chars[0].statuses.statuses.Remove(ECharacterStatus.HealthyBluff);
         chars[0].GiveBluff(targetNewBluff);
         chars[0].RevealBluff();
@@ -278,9 +278,9 @@ public class w_FiDragonfly : Role
         action2 = new System.Action(StopPick);
         action3 = new System.Action(CharacterPickedLiar);
     }
+    /*
     public static class w_FiDragonflyPrank
     {
-        public static ECharacterStatus w_fiDragonflyTricked = (ECharacterStatus)2018931154;
 
         [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
         public static class pvt
@@ -308,4 +308,5 @@ public class w_FiDragonfly : Role
             }
         }
     }
+    */
 }

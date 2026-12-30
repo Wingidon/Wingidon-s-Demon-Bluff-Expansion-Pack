@@ -66,7 +66,6 @@ public class w_Beast : Role
 [HarmonyPatch(typeof(Character), nameof(Character.Act))]
 public static class beastCheckExe
 {
-    public static ECharacterStatus leviathanExecTarg = (ECharacterStatus)1252291208;
     public static void Postfix(Character __instance, ETriggerPhase trigger)
     {
         if (trigger == ETriggerPhase.OnExecuted && __instance.dataRef.type == ECharacterType.Demon)
@@ -78,6 +77,7 @@ public static class beastCheckExe
         }
     }
 }
+/*
 public static class BeastKill
 {
     public static ECharacterStatus beastKill = (ECharacterStatus)251192011;
@@ -95,4 +95,5 @@ public static class BeastKill
         }
     }
 }
+*/
 

@@ -72,7 +72,7 @@ public class w_Cryptid : Role
             DeckView.AddToObscuredDeckView(realMinion);
             sharedScripts.DebugMessage($"Cryptid at #{charRef.id} transforming into {realMinion.characterName}");
             charRef.Init(realMinion);
-            charRef.statuses.AddStatus(CryptidIdentity.w_cryptidName, charRef);
+            charRef.statuses.AddStatus(CustomStatuses.w_cryptidName, charRef);
         }
     }
     public override void BluffAct(ETriggerPhase trigger, Character charRef)
@@ -86,7 +86,7 @@ public class w_Cryptid : Role
         sharedScripts.DebugMessage($"Cryptid at #{charRef.id} couldn't transform! Panic-transforming into Underling.");
         Il2CppSystem.Collections.Generic.List<CharacterData> underlings = sharedScripts.GetUnderlingDatas(charRef);
         charRef.Init(underlings[2]);
-        charRef.statuses.AddStatus(CryptidIdentity.w_cryptidName, charRef);
+        charRef.statuses.AddStatus(CustomStatuses.w_cryptidName, charRef);
         CharacterData bluff = sharedScripts.GetOverrideNotInPlayBluff(charRef, true);
         charRef.GiveBluff(bluff);
         return bluff;
@@ -100,9 +100,9 @@ public class w_Cryptid : Role
 
     }
 }
+/*
 public static class CryptidIdentity
 {
-    public static ECharacterStatus w_cryptidName = (ECharacterStatus)318251620;
 
     [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
     public static class pvt
@@ -123,4 +123,5 @@ public static class CryptidIdentity
         }
     }
 }
+*/
 

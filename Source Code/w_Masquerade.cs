@@ -103,9 +103,9 @@ public class w_Masquerade : Role
             charRef.RevealAllReal();
         }
         if (charRef.statuses.Contains(ECharacterStatus.BrokenAbility)) return false;
-        if (charRef.statuses.Contains(MasqKill.spentMasquerade)) return false;
+        if (charRef.statuses.Contains(CustomStatuses.spentMasquerade)) return false;
         charRef.statuses.AddStatus(ECharacterStatus.BrokenAbility, charRef); // Prevent attacking twice, even if refreshed.
-        charRef.statuses.AddStatus(MasqKill.spentMasquerade, charRef);
+        charRef.statuses.AddStatus(CustomStatuses.spentMasquerade, charRef);
         sharedScripts.DebugMessage($"Masquerade at #{charRef.id} activating.");
         Il2CppSystem.Collections.Generic.List<Character> evilChars = new();
         Il2CppSystem.Collections.Generic.List<Character> lastStandChars = new();
@@ -125,7 +125,8 @@ public class w_Masquerade : Role
         {
             Character target = sharedScripts.GetRandomItemOfList(evilChars);
             sharedScripts.DebugMessage($"Attacked #{target.id}!");
-            target.statuses.AddStatus(MasqKill.masqueradeKill, charRef);
+            target.statuses.AddStatus(CustomStatuses.masqueradeKill, charRef);
+            target.statuses.AddStatus(CustomStatuses.showClaim, charRef);
             target.Reveal();
             target.onReveal.Invoke();
             target.RevealReal();
@@ -148,7 +149,8 @@ public class w_Masquerade : Role
                 {
                     Character target = sharedScripts.GetRandomItemOfList(lastStandChars);
                     sharedScripts.DebugMessage($"Attacked #{target.id}!");
-                    target.statuses.AddStatus(MasqKill.masqueradeKill, charRef);
+                    target.statuses.AddStatus(CustomStatuses.masqueradeKill, charRef);
+                    target.statuses.AddStatus(CustomStatuses.showClaim, charRef);
                     target.Reveal();
                     target.onReveal.Invoke();
                     target.RevealReal();
@@ -162,7 +164,8 @@ public class w_Masquerade : Role
             {
                 Character target = sharedScripts.GetRandomItemOfList(lastStandPunisherChars);
                 sharedScripts.DebugMessage($"Attacked #{target.id}!");
-                target.statuses.AddStatus(MasqKill.masqueradeKill, charRef);
+                target.statuses.AddStatus(CustomStatuses.masqueradeKill, charRef);
+                target.statuses.AddStatus(CustomStatuses.showClaim, charRef);
                 target.Reveal();
                 target.onReveal.Invoke();
                 target.RevealReal();
@@ -202,11 +205,9 @@ public class w_Masquerade : Role
         return returnStrings[UnityEngine.Random.RandomRangeInt(0, returnStrings.Count)];
     }
 
-
+    /*
     public static class MasqKill
     {
-        public static ECharacterStatus spentMasquerade = (ECharacterStatus)1916514201;
-        public static ECharacterStatus masqueradeKill = (ECharacterStatus)1916514202;
         [HarmonyPatch(typeof(Character), nameof(Character.ShowDescription))]
         public static class ChangeKillByDemonText
         {
@@ -215,12 +216,14 @@ public class w_Masquerade : Role
                 if (__instance.killedByDemon && __instance.statuses.Contains(masqueradeKill))
                 {
                     HintInfo info = new HintInfo();
-                    info.text = "Killed by the <color=#C080FF>Masquerade</color>!";
+                    info.text = $"Killed by the <color=#C080FF>Masquerade</color>!";
+                    if (__instance.bluff) info.text += $"\n(Disguised as the {__instance.bluff.characterName})";
                     UIEvents.OnShowHint.Invoke(info, __instance.hintPivot);
                 }
             }
         }
     }
+    */
 }
 
 

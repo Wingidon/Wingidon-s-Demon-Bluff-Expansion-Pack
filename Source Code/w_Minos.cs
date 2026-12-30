@@ -76,7 +76,8 @@ public class w_Minos : Demon
                     myTarget.RevealReal();
                     myTarget.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
                     myTarget.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
-                    myTarget.statuses.AddStatus(MinosKill.minosKill, charRef);
+                    myTarget.statuses.AddStatus(CustomStatuses.minosKill, charRef);
+                    myTarget.statuses.AddStatus(CustomStatuses.showClaim, charRef);
                     myTarget.KillByDemon(charRef);
                     MinosLoss.checkExe(myTarget);
                     if (myTarget.dataRef.picking)
@@ -136,9 +137,9 @@ public class w_Minos : Demon
         return bluff;
     }
     
+    /*
     public static class MinosKill
     {
-        public static ECharacterStatus minosKill = (ECharacterStatus)133;
         [HarmonyPatch(typeof(Character), nameof(Character.ShowDescription))]
         public static class ChangeKillByDemonText
         {
@@ -153,7 +154,7 @@ public class w_Minos : Demon
             }
         }
     }
-    
+    */
     
     public static class MinosLoss
     {

@@ -57,9 +57,9 @@ public class w_Leviathan : Role
 [HarmonyPatch(typeof(Character), nameof(Character.Act))]
 public static class leviathanCheckExecution
 {
-    public static ECharacterStatus leviathanExecTarg = (ECharacterStatus)1252291208;
     public static void Postfix(Character __instance, ETriggerPhase trigger)
     {
+        ECharacterStatus leviathanExecTarg = CustomStatuses.leviathanExecTarg;
         if (trigger == ETriggerPhase.OnExecuted && !__instance.statuses.Contains(leviathanExecTarg))
         {
             UnityEngine.Debug.Log($"Trigger: {trigger.ToString()}");

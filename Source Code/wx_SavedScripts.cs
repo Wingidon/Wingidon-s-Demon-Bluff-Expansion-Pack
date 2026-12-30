@@ -951,30 +951,53 @@ namespace WingidonExpansionPack
                 returnChars.Add("Witch_25286521"); // Witch
 
                 // Wingidon's Expansion Pack
+                returnChars.Add("Beast_WING"); // Beast
+                returnChars.Add("Dipsomaniac_WING"); // Dipsomaniac
                 returnChars.Add("Heretic_WING"); // Heretic
                 returnChars.Add("Professional_WING"); // Professional
                 returnChars.Add("Ritualist_WING"); // Ritualist
                 returnChars.Add("Saboteur_WING"); // Saboteur
+                returnChars.Add("Shapeshifter_WING"); // Shapeshifter
                 returnChars.Add("Snake Charmer_WING"); // Snake Charmer
                 returnChars.Add("Turncoat_WING"); // Turncoat
+                returnChars.Add("Undying_WING"); // Undying
+                returnChars.Add("Widow_WING"); // Widow
 
                 // Skill Cycler's Riddles
                 returnChars.Add("Accuser_scm"); // Accuser
                 returnChars.Add("Baffler_scm"); // Baffler
+                returnChars.Add("Guardian_scm"); // Guardian
                 returnChars.Add("Hypnotist_scm"); // Hypnotist
+                returnChars.Add("PitHag_scm"); // Pit Hag
+                returnChars.Add("Slanderer_scm"); // Slanderer
+                returnChars.Add("Squire_scm"); // Squire
+                returnChars.Add("Wizard_scm"); // Wizard
 
                 // LRZH's Circus
                 returnChars.Add("Clown_LRZH"); // Clown
+                returnChars.Add("Vizier_LRZH"); // Vizier
                 returnChars.Add("Wraith_LRZH"); // Wraith
 
                 // Dupery Bluff
                 returnChars.Add("WING_Dupery_Bad Cop"); // Bad Cop
                 returnChars.Add("WING_Dupery_Barkeep"); // Barkeep
+                returnChars.Add("WING_Dupery_Casanova"); // Casanova
+                returnChars.Add("WING_Dupery_Conman"); // Conman
+                returnChars.Add("WING_Dupery_Landlord"); // Landlord
                 returnChars.Add("WING_Dupery_Mobster"); // Mobster
                 returnChars.Add("WING_Dupery_Poisoner"); // Poisoner
                 returnChars.Add("WING_Dupery_Scoundrel"); // Scoundrel
                 returnChars.Add("WING_Dupery_Serial Killer"); // Serial Killer
+                returnChars.Add("WING_Dupery_Sniper"); // Sniper
+                returnChars.Add("WING_Dupery_Spectre"); // Spectre
                 returnChars.Add("WING_Dupery_Travel Agent"); // Travel Agent
+
+                // Power Play
+                returnChars.Add("Balancer_POW"); // Balancer
+                returnChars.Add("Counterfeiter_POW"); // Counterfeiter
+                returnChars.Add("Grenadier_POW"); // Grenadier
+                returnChars.Add("Manipulator_POW"); // Manipulator
+                returnChars.Add("Supporter_POW"); // Supporter
             }
             if (roleID == "Occultist_WING")
             {
@@ -1026,14 +1049,19 @@ namespace WingidonExpansionPack
 
                 // Wingidon's Expansion Pack
                 returnChars.Add("Acolyte_WING"); // Acolyte
+                returnChars.Add("Beast_WING"); // Beast
+                returnChars.Add("Dipsomaniac_WING"); // Dipsomaniac
+                returnChars.Add("Fanatic_WING"); // Fanatic
                 returnChars.Add("Heretic_WING"); // Heretic
                 returnChars.Add("Professional_WING"); // Professional
                 returnChars.Add("Ritualist_WING"); // Ritualist
                 returnChars.Add("Saboteur_WING"); // Saboteur
+                returnChars.Add("Shapeshifter_WING"); // Shapeshifter
                 returnChars.Add("Snake Charmer_WING"); // Snake Charmer
                 returnChars.Add("Swarm_Good_WING"); // Swarm
                 returnChars.Add("Turncoat_WING"); // Turncoat
                 returnChars.Add("Undying_WING"); // Undying
+                returnChars.Add("Widow_WING"); // Undying
                 returnChars.Add("Zealot_WING"); // Zealot
 
                 // Skill Cycler's Riddles
@@ -1041,6 +1069,9 @@ namespace WingidonExpansionPack
                 returnChars.Add("Baffler_scm"); // Baffler
                 returnChars.Add("Guardian_scm"); // Guardian
                 returnChars.Add("Hypnotist_scm"); // Hypnotist
+                returnChars.Add("PitHag_scm"); // Pit Hag
+                returnChars.Add("Slanderer_scm"); // Slanderer
+                returnChars.Add("Squire_scm"); // Squire
 
                 // LZRH's Circus
                 returnChars.Add("Clown_LRZH"); // Clown
@@ -1071,10 +1102,14 @@ namespace WingidonExpansionPack
                 returnChars.Add("Cavalier_EP"); // Cavalier
 
                 // Dupery Bluff
+                returnChars.Add("WING_Dupery_Casanova"); // Casanova
+                returnChars.Add("WING_Dupery_Conman"); // Conman
+                returnChars.Add("WING_Dupery_Landlord"); // Landlord
                 returnChars.Add("WING_Dupery_Mobster"); // Mobster
                 returnChars.Add("WING_Dupery_Poisoner"); // Poisoner
                 returnChars.Add("WING_Dupery_Scoundrel"); // Scoundrel
                 returnChars.Add("WING_Dupery_Serial Killer"); // Serial Killer
+                returnChars.Add("WING_Dupery_Sniper"); // Sniper
                 returnChars.Add("WING_Dupery_Travel Agent"); // Travel Agent
             }
             if (roleID == "Pandemonium_WING")
@@ -1091,11 +1126,13 @@ namespace WingidonExpansionPack
                 returnChars.Add("Leviathan_WING"); // Leviathan
                 //returnChars.Add("Mendaverte_WING"); // Mendaverte
                 returnChars.Add("Praesect_WING"); // Praesect
+                returnChars.Add("Minos_WING"); // Sanguitaurus
                 returnChars.Add("Mezepheles_WING"); // Venelum
 
                 // Skill Cycler's Riddles
                 returnChars.Add("Escapist_scm"); // Escapist
                 returnChars.Add("Follower_scm"); // Follower
+                returnChars.Add("Fracture_scm"); // Fracture
                 returnChars.Add("Infestation_scm"); // Infestation
                 returnChars.Add("Kingmaker_scm"); // Kingmaker
                 returnChars.Add("Mystifier_scm"); // Mystifier
@@ -1122,8 +1159,12 @@ namespace WingidonExpansionPack
                 returnChars.Add("Belias_EP"); // Belias
 
                 // Dupery Bluff
-                returnChars.Add("WING_Dupery_Recruiter"); // Bad Cop
-                returnChars.Add("WING_Dupery_Idol"); // Barkeep
+                returnChars.Add("WING_Dupery_Critic"); // Critic
+                returnChars.Add("WING_Dupery_Hitman"); // Hitman
+                returnChars.Add("WING_Dupery_Idol"); // Idol
+                returnChars.Add("WING_Dupery_Judge"); // Judge
+                returnChars.Add("WING_Dupery_Kingpin"); // Kingpin
+                returnChars.Add("WING_Dupery_Recruiter"); // Recruiter
             }
             return returnChars;
         }
@@ -1401,6 +1442,7 @@ namespace WingidonExpansionPack
                 jinxedIDs.Add("WING_Dupery_Surgeon");
                 jinxedIDs.Add("WING_Dupery_Wannabe");
                 jinxedIDs.Add("WING_Dupery_Bad Cop");
+                jinxedIDs.Add("WING_Dupery_Barkeep");
                 jinxedIDs.Add("WING_Dupery_Scoundrel");
                 jinxedIDs.Add("WING_Dupery_Serial Killer");
             }
@@ -3461,6 +3503,53 @@ namespace WingidonExpansionPack
                         foreach (ECharacterStatus status in __instance.statuses.statuses)
                         {
                             sharedScripts.DebugMessage($"Found status on #{__instance.id}: {sharedScripts.ConjureStatusName(status.ToString())}");
+                        }
+                    }
+                }
+            }
+        }
+        // The following two patches are by Skill Cycler. They make the Night Cycle always in-play.
+        private static int getRulesCall;
+
+        [HarmonyPatch(typeof(Gameplay), "UpdateRules")]
+        public static class UpdateRulesPatch
+        {
+            public static void Prefix()
+            {
+                getRulesCall = 0;
+            }
+        }
+
+        [HarmonyPatch(typeof(Role), "GetRules")]
+        public static class GetRulesPatch
+        {
+            public static void Postfix(Role __instance, ref Il2CppSystem.Collections.Generic.List<SpecialRule> __result)
+            {
+                getRulesCall++;
+                if (__result == null)
+                    __result = new Il2CppSystem.Collections.Generic.List<SpecialRule>();
+
+                if (getRulesCall < 3)
+                {
+                    var rules = new Il2CppSystem.Collections.Generic.List<SpecialRule>();
+                    rules.Add(new NightModeRule(4));
+                    __result = rules;
+                }
+                else
+                {
+                    __result = new Il2CppSystem.Collections.Generic.List<SpecialRule>();
+                }
+
+
+                // This next part was added by me.
+                Il2CppSystem.Collections.Generic.List<CharacterData> scriptChars = Gameplay.Instance.GetScriptCharacters();
+                foreach (CharacterData character in scriptChars)
+                {
+                    if (character.bundledCharacters.Count != 0)
+                    {
+                        foreach (CharacterData bundledChar in character.bundledCharacters)
+                        {
+                            Gameplay.Instance.AddScriptCharacterIfAble(bundledChar.type, bundledChar);
                         }
                     }
                 }

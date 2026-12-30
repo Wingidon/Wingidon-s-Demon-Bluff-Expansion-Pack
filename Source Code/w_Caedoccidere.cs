@@ -48,7 +48,7 @@ public class w_Caedoccidere : Demon
                 Character myTarget = validTargets[UnityEngine.Random.Range(0, validTargets.Count)];
                 myTarget.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
                 myTarget.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
-                myTarget.statuses.AddStatus(CaedoKill.caedoccidereKill, charRef);
+                myTarget.statuses.AddStatus(CustomStatuses.caedoccidereKill, charRef);
                 myTarget.KillByDemon(charRef);
                 if (myTarget.dataRef.picking)
                 {
@@ -74,23 +74,6 @@ public class w_Caedoccidere : Demon
     }
 
     
-    public static class CaedoKill
-    {
-        public static ECharacterStatus caedoccidereKill = (ECharacterStatus)132;
-        [HarmonyPatch(typeof(Character), nameof(Character.ShowDescription))]
-        public static class ChangeKillByDemonText
-        {
-            public static void Postfix(Character __instance)
-            {
-                if (__instance.killedByDemon && __instance.statuses.Contains(caedoccidereKill))
-                {
-                    HintInfo info = new HintInfo();
-                    info.text = "Killed by a <color=#FF9999>Demon</color>.\nCannot use abilities.\nTrue Role is not revealed.";
-                    UIEvents.OnShowHint.Invoke(info, __instance.hintPivot);
-                }
-            }
-        }
-    }
     
 
 }

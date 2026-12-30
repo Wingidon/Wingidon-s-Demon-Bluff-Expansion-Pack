@@ -101,7 +101,7 @@ public class w_SlayerRework : Role
             {
                 EAlignment targetAlignment = chars[0].alignment;
                 chars[0].ChangeAlignment(EAlignment.Good);
-                chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+                chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
                 chars[0].KillByDemon(chRef);
                 // chars[0].ChangeAlignment(targetAlignment); For now leave them Good to prevent redtext
             }
@@ -124,7 +124,7 @@ public class w_SlayerRework : Role
             {
                 EAlignment targetAlignment = chars[0].alignment;
                 chars[0].ChangeAlignment(EAlignment.Good);
-                chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+                chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
                 chars[0].KillByDemon(chRef);
                 chars[0].ChangeAlignment(targetAlignment);
             }
@@ -136,7 +136,7 @@ public class w_SlayerRework : Role
             }
             else
             {
-                chars[0].statuses.statuses.Remove(MainMod.HiddenRoleStatus.hiddenRole);
+                chars[0].statuses.statuses.Remove(CustomStatuses.hiddenRole);
                 info = string.Format("I attacked Evil at #{0}", chars[0].id, newList.Count);
                 health.Damage(1);
             }
@@ -189,7 +189,7 @@ public class w_SlayerRework : Role
             {
                 EAlignment targetAlignment = chars[0].alignment;
                 chars[0].ChangeAlignment(EAlignment.Good);
-                chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+                chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
                 chars[0].KillByDemon(chRef);
                 // chars[0].ChangeAlignment(targetAlignment); For now leave them Good to prevent redtext
             }
@@ -210,7 +210,7 @@ public class w_SlayerRework : Role
             {
                 EAlignment targetAlignment = chars[0].alignment;
                 chars[0].ChangeAlignment(EAlignment.Good);
-                chars[0].statuses.AddStatus(MainMod.HiddenRoleStatus.hiddenRole, charRef);
+                chars[0].statuses.AddStatus(CustomStatuses.hiddenRole, charRef);
                 chars[0].KillByDemon(chRef);
                 chars[0].ChangeAlignment(targetAlignment);
             }

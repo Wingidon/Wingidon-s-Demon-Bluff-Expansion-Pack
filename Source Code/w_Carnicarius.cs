@@ -292,7 +292,7 @@ public class w_Carnicarius : Demon
                 Character myTarget = validTargets[UnityEngine.Random.Range(0, validTargets.Count)];
                 myTarget.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
                 myTarget.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
-                if (revealedChars.Contains(myTarget)) myTarget.statuses.AddStatus(CarniKill.carniKill, charRef);
+                if (revealedChars.Contains(myTarget)) myTarget.statuses.AddStatus(CustomStatuses.carniKill, charRef);
                 myTarget.KillByDemon(charRef);
                 myTarget.pickable.SetActive(false);
                 myTarget.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
@@ -323,13 +323,12 @@ public class w_Carnicarius : Demon
     {
         if (character.GetState() == ECharacterState.Dead) return true;
         if (character.statuses.Contains(ECharacterStatus.KilledByEvil)) return true;
-        if (character.statuses.Contains(CarniKill.carniKill)) return true;
+        if (character.statuses.Contains(CustomStatuses.carniKill)) return true;
         return false;
     }
-
+    /*
     public static class CarniKill
     {
-        public static ECharacterStatus carniKill = (ECharacterStatus)311814931;
         [HarmonyPatch(typeof(Character), nameof(Character.ShowDescription))]
         public static class ChangeKillByDemonText
         {
@@ -346,6 +345,7 @@ public class w_Carnicarius : Demon
     }
 
 
+    */
 }
 
 

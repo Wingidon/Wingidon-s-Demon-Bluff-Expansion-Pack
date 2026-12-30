@@ -21,7 +21,7 @@ using static Il2Cpp.GameplayEvents;
 using static Il2CppSystem.Array;
 using static MelonLoader.Modules.MelonModule;
 
-[assembly: MelonInfo(typeof(MainMod), "Wingidon's Expansion Pack", "3.0.0", "Wingidon")]
+[assembly: MelonInfo(typeof(MainMod), "Wingidon's Expansion Pack", "3.1.0", "Wingidon")]
 [assembly: MelonGame("UmiArt", "Demon Bluff")]
 
 namespace WingidonExpansionPack;
@@ -102,6 +102,7 @@ public class MainMod : MelonMod
         GameObject content = GameObject.Find("Game/Gameplay/Content");
         NightPhase nightPhase = content.GetComponent<NightPhase>();
         Statics.GetStartingRoles();
+        wx_CustomTags.InsertStatusHints();
 
 
         configCategory = MelonPreferences.CreateCategory("WingModSettings");
@@ -158,6 +159,7 @@ public class MainMod : MelonMod
 
         // Demons
         configCategory.CreateEntry("DebugMode", false, "Debug Mode", "Whether or not debug mode is enabled. Debug Mode outputs logs to the console about some roles and what they're doing.");
+        configCategory.CreateEntry("LiftedSilence", false, "Lifted Silence", "When enabled, Honest characters who would usually stay silent in this mod (e.g. Mutant, Echo, Pariah) will tell you something really interesting instead.");
         configCategory.CreateEntry("Agmeres_Weight", 2, description: "How likely Agmeres is to be in-play. Any of these roles may be disabled by setting their weight to \"0\".");
         configCategory.CreateEntry("Veni-Vidi-Vici_Weight", 2, description: "How likely the Hellspawn Triplets are to be in-play.");
         configCategory.CreateEntry("Caedoccidere_Weight", 2, description: "How likely Caedoccidere is to be in-play.");
@@ -946,6 +948,12 @@ public class MainMod : MelonMod
             $"\n\nI Disguise.";
         w_fugitive.gender = EGender.They;
 
+        CharacterData w_exorcist = newCharacter("Exorcist", EAlignment.Good, ECharacterType.Outcast, true, false, "\"You'd think Evil repenting would be a good thing.\nIt unfortunately just complicates everything.\"", "Bishop_58855542");
+        w_exorcist.role = new w_Exorcist();
+        w_exorcist.description = $"<b>Game Start:</b>\n1 random Evil character Repents.\n\nLearn the distance from me to my target.";
+        w_exorcist.ifLies = "I do not convert anybody. I Learn a random distance.";
+        w_exorcist.gender = EGender.Female;
+
 
 
 
@@ -966,6 +974,7 @@ public class MainMod : MelonMod
         w_swarm_good.characterId = "Swarm_Good_WING";
         w_swarm_good.gender = EGender.They;
         w_swarm_good.additionalPossibleCharacters.count.Add(NewPossibleCharacterCount(ECharacterType.Minion, 2));
+        w_swarm_good.bundledCharacters = new();
 
         CharacterData w_swarm_evil = newCharacter("Swarm", EAlignment.Evil, ECharacterType.Minion, false, true, "\"Keep your guard up, or they'll outnumber and overwhelm you.\"", "Poisoner_64796285");
         w_swarm_evil.role = new w_Swarm_Evil();
@@ -973,6 +982,9 @@ public class MainMod : MelonMod
         w_swarm_evil.hints = customHint("Interactions", "Clone Evil");
         w_swarm_evil.characterId = "Swarm_Evil_WING";
         w_swarm_evil.gender = EGender.They;
+        w_swarm_good.bundledCharacters.Add(w_swarm_evil);
+        w_swarm_evil.bundledCharacters = new();
+        w_swarm_evil.bundledCharacters.Add(w_swarm_good);
 
         CharacterData w_undying = newCharacter("Undying", EAlignment.Evil, ECharacterType.Minion, false, false, "\"Laughs in the face of death.\nThat is, until it has no teammates to fall back on.\"", "Knight_47970624");
         w_undying.role = new w_Undying();
@@ -980,6 +992,7 @@ public class MainMod : MelonMod
         w_undying.hints = $"Attempting to {formattedKeyText("Kill")} me using a character ability counts as Executing me.\n<i>You're not getting me that easily.</i>";
         w_undying.gender = EGender.Male;
         w_undying.additionalPossibleCharacters.count.Add(NewPossibleCharacterCount(ECharacterType.Minion, 1));
+        w_undying.bundledCharacters = new();
 
         CharacterData w_professional = newCharacter("Professional", EAlignment.Evil, ECharacterType.Minion, false, true, "\"If you're going to be committing crimes, you really ought to clean up the mess behind you.\"", "Doppleganger_52694042");
         w_professional.role = new w_Professional();
@@ -1039,6 +1052,18 @@ public class MainMod : MelonMod
         w_beast.role = new w_Beast();
         w_beast.description = $"If the Demon is Executed while I am {formattedKeyText("Alive")}, I {formattedKeyText("Kill")} a random Good character and deal 3 {formattedKeyText("Damage")} to you.\n\nI Lie and Disguise as an in-play Good role.";
         w_beast.gender = EGender.Male;
+
+        CharacterData w_corruptMinion = newCharacter("Dipsomaniac", EAlignment.Evil, ECharacterType.Minion, false, true, "\"Somehow manages to outdrink the Drunk in a drinking contest.\"", "Drunk_15369527");
+        w_corruptMinion.role = new w_CorruptMinion();
+        w_corruptMinion.description = $"I am Corrupted.\nI {formattedKeyText("Bluff")} being Truthful & {formattedKeyText("Honest")}.\nI Lie and Disguise.";
+        w_corruptMinion.gender = EGender.Male;
+        w_corruptMinion.tags.Add(ECharacterTag.Corrupt);
+
+        CharacterData w_shapeshifter = newCharacter("Shapeshifter", EAlignment.Evil, ECharacterType.Minion, false, true, "\"For a moment, I was just like them...\nI could be just like them...\"", "Doppleganger_52694042");
+        w_shapeshifter.role = new w_Shapeshifter();
+        w_shapeshifter.description = $"I Lie and Disguise as an Outcast.";
+        w_shapeshifter.hints = $"Idea by Sarkasmo (<color=#7289DA>@</color>_sarkasmo on {formattedKeyText("Discord")})";
+        w_shapeshifter.gender = EGender.They;
 
         /*CharacterData w_toxomancer = new CharacterData();
         w_toxomancer.role = new w_Toxomancer();
@@ -1114,14 +1139,15 @@ public class MainMod : MelonMod
         CharacterData w_acolyte = newCharacter("Acolyte", EAlignment.Evil, ECharacterType.Minion, false, true, "\"If you ask the Acolytes, the Demons are the good guys.\nThey really aren't.\"", "Minion_71804875");
         w_acolyte.role = new w_Acolyte();
         w_acolyte.description = "I am an Evil created by another character's ability.\nI Lie and Disguise as an out-of-play Good role.";
-        w_acolyte.hints = customHint("Interactions", "Clone Evil") + $"\n\nArt by {formattedKeyText("Blue Cheesed")} ({formattedKeyText("@Blue Cheesed")}) on {formattedKeyText("Discord")}";
+        w_acolyte.hints = $"Art by {formattedKeyText("Blue Cheesed")} ({formattedKeyText("@Blue Cheesed")}) on {formattedKeyText("Discord")}";
         w_acolyte.gender = EGender.They;
 
         CharacterData w_fanatic = newCharacter("Fanatic", EAlignment.Evil, ECharacterType.Minion, false, true, "\"How many of these guys <i>are</i> there?!\"", "Imp_58992273");
         w_fanatic.role = new w_Fanatic();
         w_fanatic.description = "I am an Evil created by another character's ability.\nI Lie and Disguise.";
-        w_fanatic.hints = customHint("Interactions", "Clone Evil") + $"\n\nArt by {formattedKeyText("Blue Cheesed")} ({formattedKeyText("@Blue Cheesed")}) on {formattedKeyText("Discord")}";
+        w_fanatic.hints = $"Art by {formattedKeyText("Blue Cheesed")} ({formattedKeyText("@Blue Cheesed")}) on {formattedKeyText("Discord")}";
         w_fanatic.gender = EGender.They;
+        w_undying.bundledCharacters.Add(w_fanatic);
 
         CharacterData w_zealot = newCharacter("Zealot", EAlignment.Evil, ECharacterType.Minion, false, true, "\"You got what you wished for, genius.\nNow you live with a demon. Happy now?\"", "Twin Minion_15695218");
         w_zealot.role = new w_Zealot();
@@ -1132,7 +1158,7 @@ public class MainMod : MelonMod
         CharacterData w_legion = newCharacter("Agmeres", EAlignment.Evil, ECharacterType.Demon, false, true, "\"A legion of Evil rises up against the village.\nCan Good pull through?\"", "Lillith_90453844");
         w_legion.role = new w_Legion();
         //w_legion.name = "Agmeres"; // Name derived from Latin 'Agmen' meaning 'Army' and 'Plures' meaning 'Outnumber'.
-        w_legion.description = $"<b>Setup:</b>\nMost characters are Minions.\n\n<b>Game Start:</b>\nYou have 2 less {formattedKeyText("Max Health")}.\n\n<b>At Night:</b>\nDeal 2 {formattedKeyText("Damage")} to you. Lose 2 {formattedKeyText("Max Health")}.\n\n{formattedKeyText("Lose")} if all Good characters {formattedKeyText("Die")}, even if I'm {formattedKeyText("Dead")}.\n\nI Lie and Disguise.";
+        w_legion.description = $"<b>Setup:</b>\nMost characters are Minions.\n\n<b>Game Start:</b>\nYou have 2 less {formattedKeyText("Max Health")}.\n\n<b>At Night:</b>\nDeal 2 {formattedKeyText("True Damage")} to you.\n\n{formattedKeyText("Lose")} if all Good characters {formattedKeyText("Die")}, even if I'm {formattedKeyText("Dead")}.\n\nI Lie and Disguise.";
         //w_legion.flavorText = "\"They are the chill wind on a winter's day. They are the shadow in the moonless night. They are the poison in your tea and the whisper in your ear. They are everywhere.\"";
         //w_legion.hints = customHint("Keyword", "Setup");
         w_legion.characterId = "Legion_WING";
@@ -1148,6 +1174,9 @@ public class MainMod : MelonMod
         w_praesect.flavorText = "\"Nobody knows if its acolytes are hypnotised, or if they're just morons.\"";
         w_praesect.gender = EGender.They;
         w_praesect.additionalPossibleCharacters.count.Add(NewPossibleCharacterCount(ECharacterType.Minion, 2));
+        w_praesect.bundledCharacters = new();
+        w_praesect.bundledCharacters.Add(w_acolyte);
+        w_praesect.bundledCharacters.Add(w_zealot);
 
         CharacterData w_twindemon = newCharacter("Veniyon", EAlignment.Evil, ECharacterType.Demon, false, true, "\"Minion and Twin Minion's older siblings.\nThe younger twins see their siblings as role models.\"", "Twin Minion_15695218");
         w_twindemon.role = new w_TwinDemon();
@@ -1160,7 +1189,7 @@ public class MainMod : MelonMod
 
         CharacterData w_twindemontwin = newCharacter("Vidiyon", EAlignment.Evil, ECharacterType.Demon, false, true, "\"Claims to be independent.\nHis twin sister doesn't believe him.\"", "Minion_71804875");
         w_twindemontwin.role = new w_TwinDemonTwin();
-        w_twindemontwin.description = $"<b>Game Start:</b>\nCorrupted Good Villagers are Misled.\nIf none are, 1 Good Villager is Misled.\n\nI Lie and Disguise.";
+        w_twindemontwin.description = $"<b>Game Start:</b>\nCorrupted Good Villagers Conspire.\nIf none are, 1 Good Villager is Misled.\n\nI Lie and Disguise.";
         //w_twindemontwin.hints = "TRIVIA:\nWasn't originally planned to have a unique ability.\nHe has no horns due to a birth defect. He likes it, it means he can fit through doors and blend in more easily.";
         w_twindemontwin.hints = $"Characters who Conspire due to my ability will appear \"{formattedKeyText("Misled")}\" when Executed.\n\nThe {roleColour("Villager")}Alchemist</color> will not try to {formattedKeyText("Cure")} the character I Mislead if nobody is Corrupted.";
         w_twindemontwin.characterId = "TwinDemonTwin_WING";
@@ -1178,6 +1207,15 @@ public class MainMod : MelonMod
         //var w_twinDemonTwinCharacter2 = ProjectContext.Instance.gameData.GetCharacterDataOfId("TwinDemonTriplet_WING");
         //nightPhase.nightCharactersOrder.Add(w_twindemontriplet);
         w_twindemontriplet.gender = EGender.Female;
+        w_twindemon.bundledCharacters = new();
+        w_twindemon.bundledCharacters.Add(w_twindemontwin);
+        w_twindemon.bundledCharacters.Add(w_twindemontriplet);
+        w_twindemontwin.bundledCharacters = new();
+        w_twindemontwin.bundledCharacters.Add(w_twindemon);
+        w_twindemontwin.bundledCharacters.Add(w_twindemontriplet);
+        w_twindemontriplet.bundledCharacters = new();
+        w_twindemontriplet.bundledCharacters.Add(w_twindemon);
+        w_twindemontriplet.bundledCharacters.Add(w_twindemontwin);
 
         /*                                                                                         DISABLED FOR NOW DUE TO ISSUES
         CharacterData w_illusionist = new CharacterData();
@@ -1368,16 +1406,17 @@ public class MainMod : MelonMod
         Characters.Instance.startGameActOrder = InsertAfterAct("Baa", w_minos);
 
 
-        Characters.Instance.startGameActOrder = InsertAfterAct("Chancellor", w_praesect);
         Characters.Instance.startGameActOrder = InsertAfterAct("Chancellor", w_swarm_good);
+        Characters.Instance.startGameActOrder = InsertAfterAct("Chancellor", w_mutant);
+        Characters.Instance.startGameActOrder = InsertAfterAct("Chancellor", w_praesect);
         Characters.Instance.startGameActOrder = InsertAfterAct("Chancellor", w_undying);
         // Characters.Instance.startGameActOrder = insertAfterAct("Chancellor", w_twindemontriplet); // No longer needs to act on start after rework
-        Characters.Instance.startGameActOrder = InsertAfterAct("Chancellor", w_mutant);
         Characters.Instance.startGameActOrder = InsertAfterAct("Chancellor", w_marionette);
 
         //Characters.Instance.startGameActOrder = insertBeforeAct("Pooka", w_politician);
         //Characters.Instance.startGameActOrder = insertBeforeAct("Pooka", w_twindemon);
         //Characters.Instance.startGameActOrder = insertBeforeAct("Pooka", w_saboteur);
+        Characters.Instance.startGameActOrder = InsertAfterAct("Pooka", w_corruptMinion);
         Characters.Instance.startGameActOrder = InsertAfterAct("Pooka", w_snakeCharmer);
         Characters.Instance.startGameActOrder = InsertAfterAct("Pooka", w_saboteur);
         Characters.Instance.startGameActOrder = InsertAfterAct("Pooka", w_twindemontriplet);
@@ -2947,6 +2986,7 @@ public class MainMod : MelonMod
             addRole(script.startingTownsfolks, w_warden);
             addRole(script.startingOutsiders, w_chatterbox);
             addRole(script.startingOutsiders, w_echo);
+            addRole(script.startingOutsiders, w_exorcist);
             addRole(script.startingOutsiders, w_fugitive);
             addRole(script.startingOutsiders, w_lunatic);
             addRole(script.startingOutsiders, w_marionette);
@@ -2959,11 +2999,13 @@ public class MainMod : MelonMod
             addRole(script.startingOutsiders, w_tergiversator);
             addRole(script.startingOutsiders, w_underling_o); // Allow Pariah to spawn naturally.
             addRole(script.startingMinions, w_beast);
+            addRole(script.startingMinions, w_corruptMinion); // Dipsomaniac
             addRole(script.startingMinions, w_cryptid);
             addRole(script.startingMinions, w_heretic);
             addRole(script.startingMinions, w_professional);
             addRole(script.startingMinions, w_ritualist);
             addRole(script.startingMinions, w_saboteur);
+            addRole(script.startingMinions, w_shapeshifter);
             addRole(script.startingMinions, w_snakeCharmer);
             addRole(script.startingMinions, w_swarm_good);
             addRole(script.startingMinions, w_widow);
@@ -3455,10 +3497,6 @@ public class MainMod : MelonMod
 
     }
 
-    public static class HiddenRoleStatus
-    {
-        public static ECharacterStatus hiddenRole = (ECharacterStatus)999;
-    }
 
     string customHint(string type, string parameter)
     {
@@ -3935,6 +3973,7 @@ public class MainMod : MelonMod
             case "Max Health": return "<color=#7AFBFF>Max Health</color>";
             case "Health": return "<color=#7AFBFF>Health</color>";
             case "Damage": return "<color=#C72424>Damage</color>";
+            case "True Damage": return "<color=#C72424>True Damage</color>";
             case "True Role": return "<color=#57E69C>True Role</color>";
             case "Truthful": return "<color=#3A95D6>Truthful</color>";
             case "Truth": return "<color=#3A95D6>Truth</color>";
@@ -4003,7 +4042,7 @@ public class MainMod : MelonMod
             case "@Carlz": return "<color=#7289DA>@</color><color=#5FC4F9>carlz54339</color>";
 
             // Art credits
-            case "Blue Cheesed": return "<color=#D8D8D8>Blue Cheesed</color>"; // Arithmetician
+            case "Blue Cheesed": return "<color=#D8D8D8>Hyde The Fish</color>"; // Arithmetician
             case "@Blue Cheesed": return "<color=#7289DA>@</color><color=#D8D8D8>hydethefish</color>";
             case "WeekendWolf": return "<color=#5476ff>WeekendWolf</color>"; // Forager, Sentinel, Lunatic
             case "@weekendwolf": return "<color=#7289DA>@</color><color=#5476ff>hellzalley</color>";
@@ -4433,10 +4472,10 @@ public class MainMod : MelonMod
 
             foreach (var deadCharacter in deadCharacters)
             {
-                if (deadCharacter.alignment == EAlignment.Evil || deadCharacter.statuses.Contains(HiddenRoleStatus.hiddenRole))
+                if (deadCharacter.alignment == EAlignment.Evil || deadCharacter.statuses.Contains(CustomStatuses.hiddenRole))
                 {
                     maxEvilsKilled++;
-                    if (!deadCharacter.statuses.Contains(HiddenRoleStatus.hiddenRole))
+                    if (!deadCharacter.statuses.Contains(CustomStatuses.hiddenRole))
                     {
                         minEvilsKilled++;
                     }

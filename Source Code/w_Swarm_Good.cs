@@ -106,11 +106,15 @@ public class w_Swarm_Good : Minion
 
         selection.Add(swarm[UnityEngine.Random.RandomRangeInt(0, swarm.Count)]);
         swarm.Remove(selection[0]);
+        swarm.Remove(selection[0]);
         selection.Add(swarm[UnityEngine.Random.RandomRangeInt(0, swarm.Count)]);
 
         nonSwarm.Remove(selection[0]);
+        nonSwarm.Remove(selection[0]);
+        nonSwarm.Remove(selection[1]);
         nonSwarm.Remove(selection[1]);
         selection.Add(nonSwarm[UnityEngine.Random.RandomRangeInt(0, nonSwarm.Count)]);
+        nonSwarm.Remove(selection[2]);
         nonSwarm.Remove(selection[2]);
         selection.Add(nonSwarm[UnityEngine.Random.RandomRangeInt(0, nonSwarm.Count)]);
 

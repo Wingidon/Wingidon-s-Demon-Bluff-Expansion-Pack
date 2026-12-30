@@ -104,7 +104,7 @@ public class w_Illusionist : Role
             Debug.Log(string.Format("Created Illusionist clone at #{0} using bluff of {1}", targetChar.id, bluff.characterId));
             targetChar.GiveBluff(bluff);
             targetChar.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
-            targetChar.statuses.AddStatus(EmenveraxIllusion.emenveraxIllusion, charRef);
+            targetChar.statuses.AddStatus(CustomStatuses.emenveraxIllusion, charRef);
 
 
             Il2CppSystem.Collections.Generic.List<CharacterData> notInPlayCh = Gameplay.Instance.GetAscensionAllStartingCharacters();
@@ -150,10 +150,12 @@ public class w_Illusionist : Role
     {
         return null;
     }
+    /*
     public static class EmenveraxIllusion // Used to prevent Disguiser and Emenverax from affecting the same character.
     {
         public static ECharacterStatus emenveraxIllusion = (ECharacterStatus)542;
     }
+    */
 }
 
 

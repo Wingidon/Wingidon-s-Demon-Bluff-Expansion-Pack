@@ -25,6 +25,13 @@ public class w_SnakeCharmer : Role
     {
 
     }
+    public override string Description
+    {
+        get
+        {
+            return "Evil Minion. Corruption. Killer.";
+        }
+    }
     public override void Act(ETriggerPhase trigger, Character charRef)
     {
         if (trigger == ETriggerPhase.Init)
@@ -47,7 +54,7 @@ public class w_SnakeCharmer : Role
             globalPoisonTarget = poisonTarget;
             poisonTarget.statuses.AddStatus(ECharacterStatus.Corrupted, charRef);
             poisonTarget.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
-            poisonTarget.statuses.AddStatus(PoisonStatus.w_poisoned, charRef);
+            poisonTarget.statuses.AddStatus(CustomStatuses.w_poisoned, charRef);
         }
         if (trigger == wx_SavedScripts.w_AnyRevealPatch.AnyReveal) // When any character is Revealed
         {
@@ -57,10 +64,10 @@ public class w_SnakeCharmer : Role
             {
                 if (globalPoisonSuccess)
                 {
-                    if (globalPoisonTarget.GetState() != ECharacterState.Dead && globalPoisonTarget.alignment == EAlignment.Good && globalPoisonTarget.statuses.Contains(PoisonStatus.w_poisoned))
+                    if (globalPoisonTarget.GetState() != ECharacterState.Dead && globalPoisonTarget.alignment == EAlignment.Good && globalPoisonTarget.statuses.Contains(CustomStatuses.w_poisoned))
                     {
                         // globalPoisonTarget.OnReveal();
-                        globalPoisonTarget.statuses.AddStatus(PoisonStatus.w_poisonDeath, charRef);
+                        globalPoisonTarget.statuses.AddStatus(CustomStatuses.w_poisonDeath, charRef);
                         globalPoisonTarget.onReveal.Invoke();
                         globalPoisonTarget.KillByDemon(charRef);
                         globalPoisonTarget.Reveal();
@@ -131,10 +138,9 @@ public class w_SnakeCharmer : Role
         Gameplay.Instance.AddScriptCharacterIfAble(bluff.type, bluff);
         return bluff;
     }
+    /*
     public static class PoisonStatus
     {
-        public static ECharacterStatus w_poisoned = (ECharacterStatus)1615919151;
-        public static ECharacterStatus w_poisonDeath = (ECharacterStatus)1615919152;
         [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
         public static class pvt
         {
@@ -163,6 +169,7 @@ public class w_SnakeCharmer : Role
             }
         }
     }
+    */
 }
 
 

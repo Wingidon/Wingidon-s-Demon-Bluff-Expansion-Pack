@@ -100,7 +100,7 @@ public class w_MezephelesAlt : Demon
 
             chosenVictim.Init(chosenOutcast);
             chosenVictim.ChangeAlignment(EAlignment.Evil);
-            chosenVictim.statuses.AddStatus(MezephelesOutcastMadness.w_mezephelesMadnessOutcast, charRef);
+            // chosenVictim.statuses.AddStatus(MezephelesOutcastMadness.w_mezephelesMadnessOutcast, charRef);
             chosenVictim.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
         }
     }
@@ -119,11 +119,10 @@ public class w_MezephelesAlt : Demon
         return bluff;
     }
 
-
+    /*
     public static class MezephelesOutcastMadness
     {
 
-        public static ECharacterStatus w_mezephelesMadnessOutcast = (ECharacterStatus)1521203119; // Evil Outcast
         [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
         public static class pvt
         {
@@ -157,6 +156,7 @@ public class w_MezephelesAlt : Demon
             }
         }
     }
+    */
 }
 
 

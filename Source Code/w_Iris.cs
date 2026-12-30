@@ -88,7 +88,7 @@ public class w_Iris : Role
             {
                 Character chosenEvilTarget = evilTargets[UnityEngine.Random.RandomRangeInt(0, evilTargets.Count)];
                 chosenEvilTarget.ChangeAlignment(EAlignment.Evil);
-                chosenEvilTarget.statuses.AddStatus(IrisStatus.w_irisTrick, charRef);
+                chosenEvilTarget.statuses.AddStatus(CustomStatuses.w_hypnotised, charRef);
                 chosenEvilTarget.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                 chosenEvilTarget.statuses.AddResistance(ECharacterStatus.Corrupted, charRef);
                 if (chosenEvilTarget.dataRef.characterId != "Knight_47970624") chosenEvilTarget.statuses.AddStatus(ECharacterStatus.HealthyBluff, charRef);
@@ -115,7 +115,7 @@ public class w_Iris : Role
     {
         charRef.statuses.AddStatus(ECharacterStatus.AppearTruthfull, charRef);
         charRef.statuses.AddStatus(ECharacterStatus.AppearHonest, charRef);
-        if (charRef.dataRef.name.ToString() == "Iris") charRef.statuses.AddStatus(IrisStatus.w_irisName, charRef);
+        // if (charRef.dataRef.name.ToString() == "Iris") charRef.statuses.AddStatus(IrisStatus.w_irisName, charRef);
     }
 
     public CharacterData myBluffData;
@@ -163,10 +163,9 @@ public class w_Iris : Role
         return irisBluff;
     }
 }
+/*
 public static class IrisStatus
 {
-    public static ECharacterStatus w_irisTrick = (ECharacterStatus)918919;
-    public static ECharacterStatus w_irisName = (ECharacterStatus)918918;
 
     [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
     public static class pvt
@@ -177,15 +176,9 @@ public static class IrisStatus
             {
                 __instance.chName.text = __instance.dataRef.name.ToUpper() + "<color=#FF00AE><size=18>\n<Hypnotised></color></size>";
             }
-            //if (__instance.statuses.Contains(w_irisName))
-            //{
-            //    if (__instance.name.ToString() != "Iris")
-            //    {
-            //        __instance.chName.text = "IRIS";
-            //    }
-            //}
         }
     }
 }
+*/
 
 

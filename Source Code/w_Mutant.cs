@@ -70,7 +70,7 @@ public class w_Mutant : Role
             if (UnityEngine.Random.RandomRangeInt(0,2) == 1)
             {
                 charRef.ChangeAlignment(EAlignment.Evil);
-                charRef.statuses.AddStatus(w_Mutant.MutantStatuses.mutantEvil, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.mutantEvil, charRef);
             }
             else
             {
@@ -80,7 +80,7 @@ public class w_Mutant : Role
                 Character targetVillager = new Character();
                 targetVillager = allVillagers[UnityEngine.Random.RandomRangeInt(0, allVillagers.Count)];
                 targetVillager.Init(fakeMinion);
-                charRef.statuses.AddStatus(w_Mutant.MutantStatuses.mutantGood, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.mutantGood, charRef);
             }
         }
     }
@@ -88,11 +88,11 @@ public class w_Mutant : Role
     {
         if (charRef.alignment == EAlignment.Good)
         {
-            charRef.statuses.AddStatus(MutantStatuses.mutantGood, charRef);
+            charRef.statuses.AddStatus(CustomStatuses.mutantGood, charRef);
         }
         if (charRef.alignment == EAlignment.Evil)
         {
-            charRef.statuses.AddStatus(MutantStatuses.mutantEvil, charRef);
+            charRef.statuses.AddStatus(CustomStatuses.mutantEvil, charRef);
         }
         return null;
     }
@@ -104,10 +104,9 @@ public class w_Mutant : Role
     {
 
     }
+    /*
     public static class MutantStatuses
     {
-        public static ECharacterStatus mutantGood = (ECharacterStatus)82113114;
-        public static ECharacterStatus mutantEvil = (ECharacterStatus)16118119;
         [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
         public static class pvt
         {
@@ -128,6 +127,7 @@ public class w_Mutant : Role
             }
         }
     }
+    */
 }
 
 

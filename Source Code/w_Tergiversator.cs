@@ -37,20 +37,20 @@ public class w_Tergiversator : Role
                 charRef.ChangeAlignment(EAlignment.Evil);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearLying, charRef);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearDisguised, charRef);
-                charRef.statuses.AddStatus(TergiStatus.w_tergiEvil, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.w_tergiEvil, charRef);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearTruthfull);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearHonest);
-                charRef.statuses.statuses.Remove(TergiStatus.w_tergiGood);
+                charRef.statuses.statuses.Remove(CustomStatuses.w_tergiGood);
             }
             else
             {
                 charRef.ChangeAlignment(EAlignment.Good);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearTruthfull, charRef);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearHonest, charRef);
-                charRef.statuses.AddStatus(TergiStatus.w_tergiGood, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.w_tergiGood, charRef);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearLying);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearDisguised);
-                charRef.statuses.statuses.Remove(TergiStatus.w_tergiEvil);
+                charRef.statuses.statuses.Remove(CustomStatuses.w_tergiEvil);
             }
         }
         if (trigger == wx_SavedScripts.w_AnyRevealPatch.AnyReveal)
@@ -64,20 +64,20 @@ public class w_Tergiversator : Role
                 charRef.ChangeAlignment(EAlignment.Evil);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearLying, charRef);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearDisguised, charRef);
-                charRef.statuses.AddStatus(TergiStatus.w_tergiEvil, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.w_tergiEvil, charRef);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearTruthfull);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearHonest);
-                charRef.statuses.statuses.Remove(TergiStatus.w_tergiGood);
+                charRef.statuses.statuses.Remove(CustomStatuses.w_tergiGood);
             }
             else
             {
                 charRef.ChangeAlignment(EAlignment.Good);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearTruthfull, charRef);
                 charRef.statuses.AddStatus(ECharacterStatus.AppearHonest, charRef);
-                charRef.statuses.AddStatus(TergiStatus.w_tergiGood, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.w_tergiGood, charRef);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearLying);
                 charRef.statuses.statuses.Remove(ECharacterStatus.AppearDisguised);
-                charRef.statuses.statuses.Remove(TergiStatus.w_tergiEvil);
+                charRef.statuses.statuses.Remove(CustomStatuses.w_tergiEvil);
                 bool gameEnd = true;
                 foreach (Character character in Gameplay.CurrentCharacters)
                 {
@@ -166,6 +166,7 @@ public class w_Tergiversator : Role
 
         randomNonsense.Add("Would it surprise you to learn that the Chatterbox and the Rambler usually get along?");
         randomNonsense.Add("I saw some kind of... shapeshifter, the other day, turning into whoever walked close");
+        randomNonsense.Add("Apparently the Exorcist is kind of fed up with us because of how many Good characters are demons");
         randomNonsense.Add("Some think the Lunatic is just stupid, but I'm pretty sure the guy is actually crazy");
         randomNonsense.Add("I saw a Puppet next to the Demon instead of a Puppeteer earlier, it was pretty weird");
         randomNonsense.Add("I still don't know what's up with the Mutant, but he scares me");
@@ -189,6 +190,7 @@ public class w_Tergiversator : Role
         randomNonsense.Add("The Empress tried to disguise herself to be safe from Carnicarius once. It didn't work");
         randomNonsense.Add("I've never actually seen Iris myself, I've only heard rumours");
         randomNonsense.Add("Leviathan is feared by even the rest of the Demons. Ever heard the Undying ask you to reason with them?");
+        randomNonsense.Add("I heard Carnicarius call Leviathan \"Levi\" once. They got defensive when I did the same thing");
         randomNonsense.Add("Magnere is said to be the bravest of the Demons");
         //randomNonsense.Add("She's not a temptress, but most think she's Good.\nShe's truly Evil, but her teammates betray her.\nWhen she arrives in town, mass hysteria ensues.\n\nWho is she?\nMendaverte!");
         randomNonsense.Add("I feel bad for Praesect's Zealot. The Acolyte knows what's going on, but the Zealot is just a clueless kid");
@@ -206,26 +208,25 @@ public class w_Tergiversator : Role
         return null;
     }
 }
+/*
 public static class TergiStatus
 {
-    public static ECharacterStatus w_tergiGood = (ECharacterStatus)2051879715;
-    public static ECharacterStatus w_tergiEvil = (ECharacterStatus)2051879522;
-
-    [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
-    public static class pvt
+[HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
+public static class pvt
+{
+    public static void Postfix(Character __instance)
     {
-        public static void Postfix(Character __instance)
+        if (__instance.statuses.Contains(w_tergiGood))
         {
-            if (__instance.statuses.Contains(w_tergiGood))
-            {
-                __instance.chName.text = __instance.dataRef.name.ToUpper() + "<color=#00FF00><size=18>\n<Good></color></size>";
-            }
-            if (__instance.statuses.Contains(w_tergiEvil))
-            {
-                __instance.chName.text = __instance.dataRef.name.ToUpper() + "<color=#FF0000><size=18>\n<Evil></color></size>";
-            }
+            __instance.chName.text = __instance.dataRef.name.ToUpper() + "<color=#00FF00><size=18>\n<Good></color></size>";
+        }
+        if (__instance.statuses.Contains(w_tergiEvil))
+        {
+            __instance.chName.text = __instance.dataRef.name.ToUpper() + "<color=#FF0000><size=18>\n<Evil></color></size>";
         }
     }
 }
+}
+*/
 
 

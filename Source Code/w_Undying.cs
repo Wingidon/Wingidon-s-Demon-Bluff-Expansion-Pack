@@ -18,6 +18,13 @@ namespace WingidonExpansionPack;
 public class w_Undying : Minion
 {
     public CharacterData[] allDatas = Il2CppSystem.Array.Empty<CharacterData>();
+    public override string Description
+    {
+        get
+        {
+            return "Evil Minion. Honest Evil. Adds Evil. Last Stand. Alignment Changes.";
+        }
+    }
     public override void Act(ETriggerPhase trigger, Character charRef)
     {
         if (trigger == ETriggerPhase.Init)
@@ -98,20 +105,20 @@ public class w_Undying : Minion
         }
         if (trigger == ETriggerPhase.None)
         {
-            if (charRef.statuses.Contains(undyingDie))
+            if (charRef.statuses.Contains(CustomStatuses.undyingDie))
             {
                 OnActed(ETriggerPhase.Day, charRef, getTaunt("Death"));
-                charRef.statuses.statuses.Remove(undyingDie);
+                charRef.statuses.statuses.Remove(CustomStatuses.undyingDie);
             }
-            if (charRef.statuses.Contains(undyingFail))
+            if (charRef.statuses.Contains(CustomStatuses.undyingFail))
             {
                 OnActed(ETriggerPhase.Day, charRef, getTaunt("Fail"));
-                charRef.statuses.statuses.Remove(undyingFail);
+                charRef.statuses.statuses.Remove(CustomStatuses.undyingFail);
             }
-            if (charRef.statuses.Contains(undyingWin))
+            if (charRef.statuses.Contains(CustomStatuses.undyingWin))
             {
                 OnActed(ETriggerPhase.Day, charRef, getTaunt("Win"));
-                charRef.statuses.statuses.Remove(undyingWin);
+                charRef.statuses.statuses.Remove(CustomStatuses.undyingWin);
             }
         }
     }
@@ -195,7 +202,7 @@ public class w_Undying : Minion
             {
                 Debug.Log("You lose due to low health!");
                 myTaunt = "Win";
-                charRef.statuses.AddStatus(undyingWin, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.undyingWin, charRef);
                 // charRef.RevealAllReal();
                 // UndyingLoss.getWinCons();
                 // UndyingLoss.undyingLose();
@@ -203,13 +210,13 @@ public class w_Undying : Minion
             else
             {
                 myTaunt = "Fail";
-                charRef.statuses.AddStatus(undyingFail, charRef);
+                charRef.statuses.AddStatus(CustomStatuses.undyingFail, charRef);
             }
         }
         else
         {
             Debug.Log("Evil does not live.");
-            charRef.statuses.AddStatus(undyingDie, charRef);
+            charRef.statuses.AddStatus(CustomStatuses.undyingDie, charRef);
             myTaunt = "Death";
         }
         charRef.Act(ETriggerPhase.None);
@@ -331,7 +338,7 @@ public class w_Undying : Minion
             if (!inPlayChars.Contains("Caedoccidere")) myTaunts.Add($"...Okay, give me a minute to brace myself, Caedoccidere is gonna kill me...");
             if (!inPlayChars.Contains("Emenverax")) myTaunts.Add($"...Don't tell Emenverax we lost, alright? I made a bet with him...");
             if (!inPlayChars.Contains("Emenverax")) myTaunts.Add($"Starting to regret that bet I made with Emenverax...");
-            if (!inPlayChars.Contains("Iris")) myTaunts.Add($"Oh, Iris is gonna be <i>pissed</i>...");
+            if (!inPlayChars.Contains("Iris")) myTaunts.Add($"Oh, Iris is going to be <i>mad</i>...");
             if (!inPlayChars.Contains("Iris")) myTaunts.Add($"Don't tell Iris I lost, her lectures in particular are torture. And I say that as a resident of hell!");
             if (!inPlayChars.Contains("Leviathan")) myTaunts.Add($"...Leviathan's going to give me a meteor to the face for this...");
             if (!inPlayChars.Contains("Leviathan")) myTaunts.Add($"You're... good at reasoning with people, right? Can you... try to calm Leviathan down?");
@@ -372,9 +379,6 @@ public class w_Undying : Minion
         }
         return list;
     }
-    public static ECharacterStatus undyingFail = (ECharacterStatus)2114495619;
-    public static ECharacterStatus undyingDie = (ECharacterStatus)2114495161;
-    public static ECharacterStatus undyingWin = (ECharacterStatus)2114495239;
     public static class UndyingLoss
     {
         public static WinConditions winConditions;

@@ -28,7 +28,7 @@ public class w_Pilgrim : Role
             Characters charInst = Characters.Instance;
             foreach (Character character in characters)
             {
-                if (!character.statuses.Contains(w_Illusionist.EmenveraxIllusion.emenveraxIllusion) && character != charRef)
+                if (!character.statuses.Contains(CustomStatuses.emenveraxIllusion) && character != charRef)
                 {
                     Debug.Log(string.Format("Found valid Pilgrim target at #{0}", character.id));
                     newList.Add(character);
@@ -38,7 +38,7 @@ public class w_Pilgrim : Role
             CharacterData bluff = charRef.dataRef;
             Debug.Log(string.Format("Created Pilgrim clone at #{0} using bluff of {1}", targetChar.id, bluff.characterId));
             targetChar.GiveBluff(bluff);
-            targetChar.statuses.AddStatus(PilgrimIllusion.pilgrimConvert, charRef);
+            targetChar.statuses.AddStatus(CustomStatuses.pilgrimConvert, charRef);
             targetChar.statuses.AddStatus(ECharacterStatus.Silenced, charRef);
             charRef.statuses.AddStatus(ECharacterStatus.Silenced, charRef);
         }
@@ -70,10 +70,12 @@ public class w_Pilgrim : Role
     {
         return null;
     }
+    /*
     public static class PilgrimIllusion // Used to prevent Pilgrim and Emenverax from affecting the same character.
     {
         public static ECharacterStatus pilgrimConvert = (ECharacterStatus)543;
     }
+    */
 }
 
 

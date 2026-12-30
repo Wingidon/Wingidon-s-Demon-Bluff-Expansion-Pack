@@ -123,20 +123,27 @@ public class w_Tenecaligo : Demon
             returnList.Add("Rambler_13041651"); // Rambler
             returnList.Add("Rambler_57930131"); // Rambler
             returnList.Add("Wretch_80988916"); // Wretch
-            // Allow, Wingidon's Expansion: Chatterbox, Lunatic, Marionette, Mutant, Pilgrim, Revolutionary, Renegade, Tergiversator
+
+            // Allow, Wingidon's Expansion: Chatterbox, Echo, Fugitive, Lunatic, Marionette, Mutant, Pilgrim, Revolutionary, Renegade, Switchblade, Tergiversator
             returnList.Add("Chatterbox_WING"); // Chatterbox
-            returnList.Add("Lunatic_WING"); // Lunatic
-            returnList.Add("Marionette_WING"); // Marionette
-            returnList.Add("Mutant_WING"); // Mutant
-            returnList.Add("Pilgrim_WING"); // Pilgrim
-            returnList.Add("Revolutionary_WING"); // Revolutionary
-            returnList.Add("Renegade_WING"); // Renegade
-            returnList.Add("Tergiversator_WING"); // Tergiversator
+            returnList.Add("Echo_WING"); // 
+            returnList.Add("Fugitive_WING"); // 
+            returnList.Add("Lunatic_WING"); // 
+            returnList.Add("Marionette_WING"); // 
+            returnList.Add("Mutant_WING"); // 
+            returnList.Add("Pilgrim_WING"); // 
+            returnList.Add("Revolutionary_WING"); // 
+            returnList.Add("Renegade_WING"); // 
+            returnList.Add("Switchblade_WING"); // 
+            returnList.Add("Tergiversator_WING"); // 
+
             // Allow, Reveal Dilemma: Saboteur
             returnList.Add("sabo_rdm"); // Saboteur
+
             // Allow, Mass Hysteria: Magician, Pixie
             returnList.Add("Magician_MaHy"); // Magician
             returnList.Add("Pixie_MaHy"); // Pixie
+
             // Allow, CarlzVilliagePack: Amnesiac, Good Twin, Mayor, Moonchild, Rook, Executioner
             returnList.Add("Amnesiac_VP"); // Amnesiac
             returnList.Add("GoodTwin_VP"); // Good Twin
@@ -144,13 +151,42 @@ public class w_Tenecaligo : Demon
             returnList.Add("MoonChild_VP"); // Moonchild
             returnList.Add("Rook_VP"); // Rook
             returnList.Add("Executioner_VP"); // Executioner
-            // Allow, Skill Cycler's Riddles: Captivator, Confectioner, Gambler, Ghost, Hitman, Reflector
+
+            // Allow, Skill Cycler's Riddles: Anchor, Captivator, Confectioner, Damsel, Gambler, Ghost, Hitman, Prankster, Reflector
+            returnList.Add("Anchor_scm"); // Anchor
             returnList.Add("Captivator_scm"); // Captivator
             returnList.Add("Confectioner_scm"); // Confectioner
+            returnList.Add("Damsel_scm"); // Damsel
             returnList.Add("Gambler_scm"); // Gambler
             returnList.Add("Ghost_scm"); // Ghost
             returnList.Add("Hitman_scm"); // Hitman
+            returnList.Add("Prankster_scm"); // Prankster
             returnList.Add("Reflector_scm"); // Reflector
+
+            // Allow, Dupery Bluff: Belfry, Bounty Hunter, Copycat, Drunkard, Surgeon, Wannabe, Youngster
+            returnList.Add("WING_Dupery_Belfry");
+            returnList.Add("WING_Dupery_Bounty Hunter");
+            returnList.Add("WING_Dupery_Copycat");
+            returnList.Add("WING_Dupery_Drunkard");
+            returnList.Add("WING_Dupery_Surgeon");
+            returnList.Add("WING_Dupery_Wannabe");
+            returnList.Add("WING_Dupery_Youngster");
+
+            // Allow, Power Play: Amnesiac, Demonologist, Industrialist, Vanished, Veteran, Winemaker
+            returnList.Add("Amnesiac_POW");
+            returnList.Add("Demonologist_POW");
+            returnList.Add("Industrialist_POW");
+            returnList.Add("Vanished_POW");
+            returnList.Add("Veteran_POW");
+            returnList.Add("Winemaker_POW");
+
+            // Allow, Circus: Abomination, Moonchild, Ogre, Snitch, Sweetheart, Troublemaker
+            returnList.Add("Abomination_LRZH");
+            returnList.Add("Moonchild_LRZH");
+            returnList.Add("Ogre_LRZH");
+            returnList.Add("Snitch_LRZH");
+            returnList.Add("Sweetheart_LRZH");
+            returnList.Add("Troublemaker_LRZH");
 
         }
         if (type == ECharacterType.Minion)
@@ -163,40 +199,80 @@ public class w_Tenecaligo : Demon
             returnList.Add("Shaman_26945607"); // Shaman
             returnList.Add("Twin Minion_15695218"); // Twin Minion
             returnList.Add("Witch_25286521"); // Witch
-            // Allow, Wingidon's Expansion: Cryptid, Heretic, Professional, Ritualist, Saboteur, Snake Charmer, Swarm (Good), Turncoat, Undying
-            returnList.Add("Cryptid_WING"); // Cryptid
-            returnList.Add("Heretic_WING"); // Heretic
-            returnList.Add("Professional_WING"); // Professional
-            returnList.Add("Ritualist_WING"); // Ritualist
-            returnList.Add("Saboteur_WING"); // Saboteur
-            returnList.Add("Snake Charmer_WING"); // Snake Charmer
-            returnList.Add("Swarm_Good_WING"); // Swarm
-            returnList.Add("Turncoat_WING"); // Turncoat
-            returnList.Add("Undying_WING"); // Undying
+
+            // Allow, Wingidon's Expansion: Beast, Cryptid, Dipsomaniac, Heretic, Professional, Ritualist, Saboteur, Shapeshifter, Snake Charmer, Swarm (Good), Turncoat, Undying, Widow
+            returnList.Add("Beast_WING");
+            returnList.Add("Cryptid_WING");
+            returnList.Add("Dipsomaniac_WING");
+            returnList.Add("Heretic_WING");
+            returnList.Add("Professional_WING");
+            returnList.Add("Ritualist_WING");
+            returnList.Add("Saboteur_WING");
+            returnList.Add("Shapeshifter_WING");
+            returnList.Add("Snake Charmer_WING");
+            returnList.Add("Swarm_Good_WING");
+            returnList.Add("Turncoat_WING");
+            returnList.Add("Undying_WING");
+            returnList.Add("Widow_WING");
+
             // Allow, Tavern Mod: Florist, Gangster, Strategist, Trickster
             returnList.Add("Florist_TAVERN"); // Florist
             returnList.Add("Gangster_TAVERN"); // Gangster
             returnList.Add("Strategist_TAVERN"); // Strategist
             returnList.Add("Trickster_TAVERN"); // Trickster
+
             // Allow, Reveal Dilemma: Ambusher, Martyr
             returnList.Add("Ambush_rdm"); // Ambusher
             returnList.Add("Martyr_rdm"); // Martyr
+
             // Allow, Mass Hysteria: Siren
             returnList.Add("Siren_MaHy"); // Siren
+
             // Allow, ExtraRandomized: Purifier
             returnList.Add("Purifier_ER"); // Purifier
+
             // Allow, CarlzVilliagePack: Blackmailer, Lycaon
             returnList.Add("Husher_VP"); // Blackmailer
             returnList.Add("Lycaon_VP"); // Lycaon
+
             // Allow, CSK's Expansion: Cavalier
             returnList.Add("Cavalier_EP"); // Cavalier
-            // Allow, Skill Cycler's Riddles: Accuser, Baffler, Channeler, Guardian, Hypnotist, Wizard
+
+            // Allow, Skill Cycler's Riddles: Accuser, Baffler, Channeler, Guardian, Hypnotist, Pit Hag, Slanderer, Squire, Wizard
             returnList.Add("Accuser_scm"); // Accuser
             returnList.Add("Baffler_scm"); // Baffler
             returnList.Add("Channeler_scm"); // Channeler
             returnList.Add("Guardian_scm"); // Guardian
             returnList.Add("Hypnotist_scm"); // Hypnotist
+            returnList.Add("PitHag_scm"); // Pit Hag
+            returnList.Add("Slanderer_scm"); // Slanderer
+            returnList.Add("Squire_scm"); // Squire
             returnList.Add("Wizard_scm"); // Wizard
+
+            // Allow, Dupery Bluff: Bad Cop, Barkeep, Casanova, Conman, Landlord, Mobster, Poisoner, Scoundrel, Serial Killer, Sniper, Travel Agent
+            returnList.Add("WING_Dupery_Bad Cop");
+            returnList.Add("WING_Dupery_Barkeep");
+            returnList.Add("WING_Dupery_Casanova");
+            returnList.Add("WING_Dupery_Conman");
+            returnList.Add("WING_Dupery_Landlord");
+            returnList.Add("WING_Dupery_Mobster");
+            returnList.Add("WING_Dupery_Poisoner");
+            returnList.Add("WING_Dupery_Scoundrel");
+            returnList.Add("WING_Dupery_Serial Killer");
+            returnList.Add("WING_Dupery_Sniper");
+            returnList.Add("WING_Dupery_Travel Agent");
+
+            // Allow, Power Play: Balancer, Counterfeiter, Grenadier, Manipulator, Supporter
+            returnList.Add("Balancer_POW");
+            returnList.Add("Counterfeiter_POW");
+            returnList.Add("Grenadier_POW");
+            returnList.Add("Manipulator_POW");
+            returnList.Add("Supporter_POW");
+
+            // Allow, Circus: Vizier, Wraith
+            returnList.Add("Vizier_LRZH");
+            returnList.Add("Wraith_LRZH");
+            // Huh... Circus doesn't have a lot of Minions I guess.
         }
         return returnList;
     }

@@ -66,7 +66,8 @@ public class w_Mezepheles : Role
                 UnityEngine.Debug.Log(string.Format("Maddened #{0}", myMadnessTarget.id));
                 myMadnessTarget.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                 myMadnessTarget.statuses.AddStatus(ECharacterStatus.Corrupted, charRef);
-                myMadnessTarget.statuses.AddStatus(w_MezephelesMadness.w_mezephelesMadness, charRef);
+                myMadnessTarget.statuses.AddStatus(CustomStatuses.w_misled, charRef);
+                myMadnessTarget.statuses.statuses.Remove(ECharacterStatus.HealthyBluff);
                 myMadnessTarget.ChangeAlignment(EAlignment.Evil);
             }
         }
@@ -133,9 +134,9 @@ public class w_Mezepheles : Role
         Gameplay.Instance.AddScriptCharacterIfAble(bluff.type, bluff);
         return bluff;
     }
+    /*
     public static class w_MezephelesMadness
     {
-        public static ECharacterStatus w_mezephelesMadness = (ECharacterStatus)968;
 
         [HarmonyPatch(typeof(Character), nameof(Character.RevealStatusesIfAble))]
         public static class pvt
@@ -149,6 +150,7 @@ public class w_Mezepheles : Role
             }
         }
     }
+    */
 }
 
 
